@@ -1,0 +1,22 @@
+<launch>
+  <!-- Headless CM-LIUW-Odometry run (no RViz, no PALoc).
+       config:    sensor YAML (default: the synthetic tunnel of docker/sim_tunnel_bag.py)
+       use_wheel / use_uwb: select the LIO, LIW or LIUW variant -->
+  <arg name="config" default="/ws/docker/synthetic_tunnel.yaml"/>
+  <arg name="use_wheel" default="true"/>
+  <arg name="use_uwb" default="true"/>
+
+  <param name="feature_extract_enable" type="bool" value="0"/>
+  <param name="point_filter_num" type="int" value="2"/>
+  <param name="max_iteration" type="int" value="4"/>
+  <param name="filter_size_surf" type="double" value="0.3"/>
+  <param name="filter_size_map" type="double" value="0.3"/>
+  <param name="cube_side_length" type="double" value="1000"/>
+  <param name="runtime_pos_log_enable" type="bool" value="0"/>
+
+  <rosparam command="load" file="$(arg config)"/>
+  <param name="common/use_wheel" type="bool" value="$(arg use_wheel)"/>
+  <param name="common/use_uwb" type="bool" value="$(arg use_uwb)"/>
+
+  <node pkg="cm_liuw_odometry" type="cm_liuw_slam" name="laserMapping_msf_ori" output="screen" required="true"/>
+</launch>
