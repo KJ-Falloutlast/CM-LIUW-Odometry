@@ -1,0 +1,98 @@
+# CM-LIUW-Odometry parameters for the synthetic tunnel bag of docker/sim_tunnel_bag.py.
+# Derived from src/cm_liuw_odometry/config/geode_alpha_mid360.yaml (the coal-mine
+# configuration); changed: topics, LiDAR type/rings/timestamps, extrinsics, anchors,
+# and the PCD/runtime debug outputs, which are switched off.
+common:
+  lid_topic: "/lidar_points"
+  imu_topic: "/imu/data"
+  wheel_topic: "/odom_wheel"
+  gnss_topic: "/gps/fix"
+  uwb_topic: "/uwb/NDB"
+  cloud_registered_topic: "/cloud_registered_body_ori"
+  odom_topic: "/Odometry_ori"
+  use_wheel: true        # overridden by docker/demo.launch
+  use_gnss: false
+  use_uwb: true          # overridden by docker/demo.launch
+  time_sync_en: false
+  odom_link: "camera_init"
+  initial_pose: [1, 0, 0, 0,
+                 0, 1, 0, 0,
+                 0, 0, 1, 0,
+                 0, 0, 0, 1]
+
+preprocess:
+  lidar_type: 2          # Velodyne-style PointCloud2 (x, y, z, intensity, time, ring)
+  scan_line: 32
+  scan_rate: 10
+  timestamp_unit: 0      # per-point time in seconds
+  blind: 0.5
+
+wheel:
+  wheel_cov: 0.01
+  nhc_y_cov: 0.01
+  nhc_z_cov: 0.001
+  extrinsic_est_wheel: false
+  scale_est_wheel: false
+  extrinsic_T: [-0.2, 0.0, -0.5]
+  extrinsic_R: [1, 0, 0,
+                0, 1, 0,
+                0, 0, 1]
+  wheel_scale: [1.0]
+
+mapping:
+  laser_point_cov: 1     # same as the coal-mine config
+  acc_cov: 0.1
+  gyr_cov: 0.1
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+  fov_degree: 360
+  det_range: 100
+  extrinsic_est_en: false
+  extrinsic_T: [0.0, 0.0, 0.0]
+  extrinsic_R: [1, 0, 0,
+                0, 1, 0,
+                0, 0, 1]
+  extrinT_Gnss2IMU: [0, 0, 0]
+  extrinR_Gnss2IMU: [1, 0, 0,
+                     0, 1, 0,
+                     0, 0, 1]
+
+pcd_save:
+  pcd_save_en: false
+  interval: -1
+
+publish:
+  path_en: true
+  scan_publish_en: true
+  dense_publish_en: false
+  scan_bodyframe_pub_en: false
+
+uwb:
+  slam_fps: 50
+  td: 0.03
+  is_initialize_with_ceres: true
+  is_pub_position_covariance: false
+  is_runtime_output: false
+  is_pub_observation_vector: true
+  position_cov_marker_scale: 10
+  mobile_id: 104
+  extrinsic_T: [0.1, -0.1, 0.1]
+  z_damping_factor: 0.1
+  Q_scale: 30            # "tunnel" value of the coal-mine config
+  R_scale: 30
+  tao_acc_sqrt: 0.4
+  tao_bias_sqrt: 0.001
+  kalman_sigma_a: 0.125
+  initialization_innovation_threshold: 2
+  normal_innovation_threshold: 2.0
+  innovation_threshold_inc_on_succ: -0.2
+  innovation_threshold_inc_on_fail: 0.6
+  uwb_noise: 0.1
+  trajectory_noise: 0.2
+  non_hol_noise_z: 0.05
+  N_distance: 2
+  anchor_list: [100, 101, 102, 103]
+  anchor_100: [-2.0, 2.0, 2.3]
+  anchor_101: [-2.0, -2.0, 0.0]
+  anchor_102: [30.0, 2.0, 0.0]
+  anchor_103: [30.0, -2.0, 2.3]
